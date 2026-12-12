@@ -1,0 +1,11 @@
+{
+  "name": "is-my-startup-secure",
+  "displayName": "Is my startup secure?",
+  "version": "0.1.0",
+  "description": "A read-only security check for startups with no security team. Finds the doors a stranger can open in your code, cloud and database, and writes a plain-English report. Changes nothing.",
+  "author": { "name": "aproli90", "url": "https://github.com/aproli90" },
+  "homepage": "https://github.com/aproli90/is-my-startup-secure",
+  "repository": "https://github.com/aproli90/is-my-startup-secure",
+  "license": "MIT",
+  "keywords": ["security", "audit", "startup", "supabase", "firebase", "aws", "read-only"]
+}

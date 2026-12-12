@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadSettingsForSecurityReview",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:ListFunctions",
+        "lambda:ListFunctionUrlConfigs",
+        "lambda:GetFunctionUrlConfig",
+        "lambda:GetPolicy",
+        "lambda:GetFunction",
+        "lambda:GetFunctionConfiguration",
+        "apigateway:GET",
+        "s3:ListAllMyBuckets",
+        "s3:ListBucket",
+        "s3:GetBucketPolicy",
+        "s3:GetBucketPolicyStatus",
+        "s3:GetBucketAcl",
+        "s3:GetBucketPublicAccessBlock",
+        "s3:GetAccountPublicAccessBlock",
+        "iam:GetRole",
+        "iam:ListRoles",
+        "iam:ListAttachedRolePolicies",
+        "iam:ListRolePolicies",
+        "iam:GetRolePolicy",
+        "iam:GetPolicy",
+        "iam:GetPolicyVersion",
+        "iam:ListUsers",
+        "iam:ListAccessKeys",
+        "cognito-identity:ListIdentityPools",
+        "cognito-identity:DescribeIdentityPool",
+        "cognito-identity:GetIdentityPoolRoles",
+        "cognito-idp:ListUserPools",
+        "cognito-idp:DescribeUserPool",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeRegions",
+        "rds:DescribeDBInstances",
+        "secretsmanager:ListSecrets",
+        "ssm:DescribeParameters",
+        "cloudformation:ListStacks",
+        "cloudformation:GetTemplate"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NeverReadSecretValuesOrCustomerFiles",
+      "Effect": "Deny",
+      "Action": [
+        "secretsmanager:GetSecretValue",
+        "ssm:GetParameter",
+        "ssm:GetParameters",
+        "ssm:GetParametersByPath",
+        "kms:Decrypt",
+        "s3:GetObject"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "is-my-startup-secure",
+  "description": "A read-only security check for startups with no security team.",
+  "owner": { "name": "aproli90", "url": "https://github.com/aproli90" },
+  "plugins": [
+    {
+      "name": "is-my-startup-secure",
+      "source": "./",
+      "description": "Read-only security review: finds open doors in code, cloud and database, and writes a plain-English report.",
+      "category": "security",
+      "tags": ["security", "audit", "startup"]
+    }
+  ]
+}
