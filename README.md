@@ -15,6 +15,8 @@ It is a set of Markdown instructions. No scripts, no servers, no sign-up.
 >
 > Only run it on systems you own, or have written permission to review.
 
+**Status: v0.1, early.** The core method and the AWS and Supabase checks come from a real client review. The Google Cloud, Azure and other-database guides are new and haven't been through a real review yet. If something trips, please [open an issue](https://github.com/aproli90/is-my-startup-secure/issues).
+
 ---
 
 ## Who it's for
