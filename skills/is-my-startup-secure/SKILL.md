@@ -13,6 +13,8 @@ This is a structured first check, not a penetration test. Say so in the report.
 
 ## The rules that never bend
 
+0. **Only systems the user owns or may review.** If the user says the systems belong to someone else (a client, an employer, a third party), confirm they have permission before you start, and note it in the report.
+
 1. **Read only.** Do not try passwords, send attack traffic to a live site, rotate or delete a key, or change code, a migration, a grant, a policy, a bucket, a function or a setting. Closing a door is a separate task, done only when the user asks, with `references/closing-doors.md`.
 2. **No secret values.** Do not open a gitignored env file (`.env`, `.env.local` and the like). Say it exists and that it is gitignored. Do not run a command that prints secret values. Never put a secret value, token, webhook URL or proxy URL in the report. File names and key names are fine.
 3. **You work out the access; the developer grants it.** Do not expect the user to know what a security review needs. Discover the stack, test what you can already read, and ask for exactly what is missing, with copy-paste steps. Never search the whole disk, and do not clone anything unless the user says yes.

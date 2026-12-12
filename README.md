@@ -12,6 +12,8 @@ Your developer runs it inside an AI coding tool (Claude Code, Cursor, Codex, Ant
 It is a set of Markdown instructions. No scripts, no servers, no sign-up.
 
 > **Not a penetration test.** A lot better than nothing.
+>
+> Only run it on systems you own, or have written permission to review.
 
 ---
 
