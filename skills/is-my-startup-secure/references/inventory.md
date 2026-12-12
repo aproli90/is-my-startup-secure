@@ -30,8 +30,9 @@ Put these at the top of the report:
 - Each database you opened, and how (read-only connection, MCP server in read-only mode, dashboard export).
 - Every inventory item you could not open, and why.
 
-## Access you need, and access you must not use
+## Access
 
-- Cloud: a login that can **read** functions and their URLs, API routes and authorizers, bucket policies and public-access settings, the role on each function, security groups, and secret **names**. It must not need to read secret values. Any profile name is fine.
-- Database: enough to read schemas, row-level security, policies, grants and function bodies. No write access.
-- If a tool you have could change something (an MCP server with write tools, an admin CLI), do not use those tools during a review.
+`discover-access.md` covers how to work out the access each system needs, probe what you already have, and ask for the rest with exact steps. Two rules from it matter here:
+
+- Read settings, never secret values. Any login name is fine.
+- If a tool you have could change something (an MCP server with write tools, an admin CLI), use only its read tools during a review.

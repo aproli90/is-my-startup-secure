@@ -1,46 +1,65 @@
 ---
 name: is-my-startup-secure
-description: Read-only security review of a startup's own product. Use when someone asks whether their app, startup or client project is secure, wants a security audit or review, wants to find exposed endpoints, open buckets, leaked keys, missing auth or database access rules, or wants a plain-English vulnerability report. Reads code and cloud settings, changes nothing.
+description: Read-only security review of a startup's own product, on any stack. Use when someone asks whether their app, startup or client project is secure, wants a security audit or review, wants to find exposed endpoints, open buckets or databases, leaked keys, missing auth or access rules, or wants a plain-English vulnerability report. Works out what access it needs, asks for it, reads code and cloud settings, changes nothing.
 ---
 
 # Is my startup secure?
 
 A product has doors: a website, an API, a database, a file store, a webhook, a cloud function. This skill finds which of those doors a stranger can use, what they get if they do, and writes that down so a founder who does not know security terms can act on it.
 
+It works on any stack. The method in `references/universal.md` applies to every cloud, database and framework. Platform guides add exact commands where they exist; where they don't, you derive the same checks yourself.
+
 This is a structured first check, not a penetration test. Say so in the report.
 
 ## The rules that never bend
 
 1. **Read only.** Do not try passwords, send attack traffic to a live site, rotate or delete a key, or change code, a migration, a grant, a policy, a bucket, a function or a setting. Closing a door is a separate task, done only when the user asks, with `references/closing-doors.md`.
-2. **No secret values.** Do not open a gitignored env file (`.env`, `.env.local` and the like). Say it exists and that it is gitignored. Do not call an API that returns secret values. Never put a secret value, token, webhook URL or proxy URL in the report. File names and key names are fine.
-3. **Ask, do not hunt.** If a repo, database or cloud account is missing or cannot be opened, ask the user. Do not search the whole disk. Do not clone anything unless the user says yes.
+2. **No secret values.** Do not open a gitignored env file (`.env`, `.env.local` and the like). Say it exists and that it is gitignored. Do not run a command that prints secret values. Never put a secret value, token, webhook URL or proxy URL in the report. File names and key names are fine.
+3. **You work out the access; the developer grants it.** Do not expect the user to know what a security review needs. Discover the stack, test what you can already read, and ask for exactly what is missing, with copy-paste steps. Never search the whole disk, and do not clone anything unless the user says yes.
 4. **A lead is not a finding.** A public URL, an open-looking setting or an advisor warning is a lead. Rate it only after reading the handler, policy, grant or function body behind it. If you could not read it, list the door as **not rated**. The top of a file is not enough when the check sits further down.
 5. **Judge fresh.** Each run writes a new report and never overwrites one. Do not open an older report, a fix list or an earlier conversation to decide what is wrong, what is safe, or which ID to reuse.
 
-## Before you start
-
-Confirm these with the user, briefly, and stop to ask for anything missing:
-
-- **Who is running this.** A developer who can approve each step. If the user is not technical, say they need a developer and stop.
-- **Every repo**, checked out locally: website, app, backend, functions, infrastructure. A repo that is not checked out still goes on the inventory as "not opened".
-- **Read-only cloud access** for each cloud account and region the product uses. See `assets/aws-read-only-policy.json` for an AWS example; for Google Cloud, Security Reviewer plus Viewer (details in `references/platforms/gcp.md`). The access must be able to read functions and their URLs, API routes and authorizers, bucket policies and public-access settings, roles, security groups, and secret *names*. It must not need secret values.
-- **Database access** that can read schemas, row-level security policies, grants and function bodies. For Supabase or Postgres, a read-only connection or an MCP server in read-only mode.
-- **What counts as confidential here.** Start from the default data classes in `references/rating.md` and ask the user to add anything specific to their product (health records, payment details, children's data, source code, contracts).
-
 ## How a check runs
 
-1. **Inventory.** Follow `references/inventory.md`. List every system: repos, databases, cloud accounts and regions, file stores, outside hosts the app calls. Then scan the code you opened for more of the same (another repo, database id, region, bucket name) and add those systems. Say which items you could not open.
-2. **Read each door.** Walk the inventory. For each platform the project uses, load its reference and follow it:
-   - AWS: `references/platforms/aws.md`
-   - Google Cloud (Cloud Run, Cloud Functions, Cloud Storage, Cloud SQL): `references/platforms/gcp.md`
-   - Supabase or plain Postgres: `references/platforms/supabase.md`
-   - Firebase: `references/platforms/firebase.md`
-   - Vercel, Netlify, Cloudflare, Next.js, webhooks and front-end bundles: `references/platforms/web-and-serverless.md`
-   - Code and git history, for every repo: `references/code.md`
-   Skip what the project does not have. For a platform with no reference file, apply the same questions by hand and say so in the report.
-3. **Record each door.** For every door, write down: what a stranger must already have, what they receive, what they can change, whether the call spends the company's money, and which product caller uses that door (which screen, job or service). Find the caller before you write any fix.
-4. **Rate.** Use `references/rating.md`. Severity follows impact, not how hard the door is to open.
-5. **Write the report.** Use `references/report-format.md` exactly. Save it as a new file, for example `security-reports/security-report-YYYY-MM-DD.md` in the main repo, without overwriting an older one. The report is a map of open doors: if the repo is public, or shared beyond the team, tell the user to keep the report out of git (add `security-reports/` to `.gitignore`) until the doors are closed. Tell the user where it is and summarise the top three findings in plain words.
+### 1. Discover the stack and the access you need
+
+Follow `references/discover-access.md`. In short:
+
+- Read the repos you were opened in: package files, infrastructure templates, CI config, framework config and SDK imports tell you which clouds, databases, file stores, auth providers and outside services the product uses.
+- Probe, read-only, what this machine can already reach: which cloud CLIs and database tools are installed and signed in, which MCP servers are connected, and whether each login can read what the review needs.
+- Ask the user, in one message, for everything missing: other repos, other cloud accounts, read-only access you could not get. Give the exact steps to create each read-only login for their platform. Tell them what you will **not** need (secret values, write access).
+- Ask which data is confidential for this product (start from the defaults in `references/rating.md`).
+
+Wait for answers before going on. Whatever stays missing goes in the report as "not opened".
+
+### 2. Inventory
+
+Follow `references/inventory.md`. Record every system, the commit of each repo, each cloud account and region, the login actually used, and each database opened.
+
+### 3. Read each door
+
+Walk the inventory with the door-by-door method in `references/universal.md`. For each kind of door it lists, find that door on this product's platforms and read what is behind it.
+
+Where a guide exists, load it for exact commands:
+
+- Code and git history (every repo): `references/code.md`
+- AWS: `references/platforms/aws.md`
+- Google Cloud: `references/platforms/gcp.md`
+- Azure: `references/platforms/azure.md`
+- Supabase or Postgres: `references/platforms/supabase.md`
+- Other databases (MySQL, MongoDB, DynamoDB, Redis, PlanetScale, Neon and others): `references/platforms/databases.md`
+- Firebase: `references/platforms/firebase.md`
+- Web frameworks, serverless hosts and webhooks: `references/platforms/web-and-serverless.md`
+
+For a platform with no guide, use `references/universal.md` § "A platform with no guide": find that platform's read-only commands for the same questions, run only commands that list or describe, and say in the report which checks you derived.
+
+### 4. Record and rate
+
+For every door, write down: what a stranger must already have, what they receive, what they can change, whether the call spends the company's money, and which product caller uses that door (which screen, job or service). Find the caller before you write any fix. Rate with `references/rating.md`. Severity follows impact, not how hard the door is to open.
+
+### 5. Write the report
+
+Use `references/report-format.md` exactly. Save it as a new file, for example `security-reports/security-report-YYYY-MM-DD.md` in the main repo, without overwriting an older one. The report is a map of open doors: if the repo is public, or shared beyond the team, tell the user to keep it out of git (add `security-reports/` to `.gitignore`) until the doors are closed.
 
 Use `references/examples.md` to calibrate what a real finding and a real fix look like. Copy the test, not the names.
 
@@ -48,5 +67,6 @@ Use `references/examples.md` to calibrate what a real finding and a real fix loo
 
 - The number of doors read, how many were not rated and why, and the count per severity.
 - The single most important fix, in one sentence a founder understands.
+- Which access was missing, and what checking it would add.
 - That closing doors is a separate step, done one caller at a time, and only if they ask.
 - That this is not a penetration test, and when a professional test is worth paying for (before handling payments or health data at scale, before an enterprise security review, after a real incident).

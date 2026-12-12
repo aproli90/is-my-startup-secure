@@ -44,7 +44,7 @@ Clone this repo next to your project and tell the agent:
 
 ## Before the first run
 
-- Check out every repo the product uses, side by side.
-- Create read-only access: a cloud profile that can read settings but not secret values (see [`aws-read-only-policy.json`](../skills/is-my-startup-secure/assets/aws-read-only-policy.json)), and a read-only database connection. If you use a Supabase or database MCP server, start it in read-only mode.
+- Check out the repos the product uses, side by side. The check will ask for any it finds referenced but missing.
+- You don't need to set up access in advance. The check works out what it needs and asks, with exact read-only steps for your platform. If you'd like to prepare anyway, the AWS policy is in [`aws-read-only-policy.json`](../skills/is-my-startup-secure/assets/aws-read-only-policy.json), and the Google Cloud and Azure guides list their roles at the top.
 - Check your AI tool's data settings, for example whether your code may be used for training.
 - If the repo is public, add `security-reports/` to `.gitignore`.

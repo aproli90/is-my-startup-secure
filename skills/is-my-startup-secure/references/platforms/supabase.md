@@ -1,5 +1,7 @@
 # Supabase and Postgres
 
+The SQL in this file works on any Postgres (RDS, Cloud SQL, Azure, Neon, self-hosted). On plain Postgres, read `databases.md` first for who the app connects as and whether row-level security is in use at all.
+
 Use a read-only connection, or a Supabase MCP server started in read-only mode. Run only `select` statements. Never `alter`, `grant`, `revoke`, `drop`, `insert`, `update` or `delete` during a review.
 
 The anon (publishable) key is in the website by design. The question for every table, function and bucket is: **what can that key, or any signed-in user, do here?**

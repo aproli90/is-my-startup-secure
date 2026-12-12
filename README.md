@@ -50,14 +50,12 @@ Get a professional penetration test before you handle payments or health data at
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/before-you-run-night.png">
-  <img alt="Before you run it: a developer, an AI coding tool, every repo checked out, read-only cloud access, read-only database access." src="docs/images/before-you-run-sand.png" width="560">
+  <img alt="Before you run it: a developer, an AI coding tool, your repos on one machine. It works out the access it needs and asks for it." src="docs/images/before-you-run-sand.png" width="560">
 </picture>
 
-1. **A developer** who can read code and approve each step.
-2. **An AI coding tool** that can follow a `SKILL.md` (see [Install](#install)).
-3. **Every repo checked out**: website, app, backend, functions, infrastructure.
-4. **Read-only cloud access**: a profile that can read functions, routes, bucket rules and roles, but not secret values (examples for [AWS](skills/is-my-startup-secure/assets/aws-read-only-policy.json) and [Google Cloud](skills/is-my-startup-secure/references/platforms/gcp.md#access)).
-5. **Read-only database access**: enough to read tables, row-level security, grants and functions.
+You need **a developer**, **an AI coding tool** and **your repos checked out**. That's it.
+
+You don't need to know what a security review requires. The check reads your code to work out your stack (clouds, databases, file stores, auth, outside services), tests what it can already read, and then sends one message listing exactly what's missing, with copy-paste steps to grant **read-only** access on your platform. It never asks for secret values or write access. Anything you choose not to grant is listed in the report as "not checked".
 
 ## Install
 
@@ -114,18 +112,21 @@ See a full example: [examples/sample-report.md](examples/sample-report.md) (a ma
 
 Fixing is a separate step, done only when you ask, and one caller at a time: prove the screen or job still works with the new check, then close the old door. The rules are in [closing-doors.md](skills/is-my-startup-secure/references/closing-doors.md).
 
-## What it covers today
+## Works on any stack
 
-| Area | Checks |
+The method is the same everywhere: every product has the same kinds of doors (public functions and APIs, databases, file stores, sign-up and roles, secrets, network, webhooks, paid API calls, admin tools). The check walks all of them on whatever you run.
+
+For common platforms it has detailed guides with exact read-only commands:
+
+| Area | Detailed guide |
 |---|---|
-| Code and git history | server keys in code or bundles, secrets in history, routes that trust the client |
-| AWS | Lambda function URLs, API Gateway, S3, IAM roles, Cognito, security groups |
-| Google Cloud | Cloud Run, Cloud Functions, API Gateway, Cloud Storage, IAM and service-account keys, Cloud SQL, firewall rules |
-| Supabase / Postgres | row-level security, grants, policies, views, `security definer` functions, storage, edge functions |
-| Firebase | Firestore, Realtime Database and Storage rules, Cloud Functions, auth |
-| Web and serverless | Next.js, Vercel, Netlify, Cloudflare, webhooks, CORS, paid endpoints |
+| Any repo | secrets in code, bundles and git history; routes that trust the browser |
+| Clouds | AWS · Google Cloud · Azure |
+| Databases | Supabase / any Postgres · MySQL / MariaDB / PlanetScale · MongoDB · DynamoDB · Redis · vector and search stores |
+| Backends | Firebase |
+| Hosts and frameworks | Next.js · Vercel · Netlify · Cloudflare · webhooks |
 
-Missing your stack (Azure, Render, Fly, MongoDB…)? [Contributions welcome](CONTRIBUTING.md).
+On anything else (DigitalOcean, Render, Fly, Railway, Oracle Cloud, a self-hosted server, a database not listed), it maps the same door types to that platform, uses only commands that list or describe settings, and says in the report which checks it worked out itself. A guide for your stack makes that faster and sharper: [contributions welcome](CONTRIBUTING.md).
 
 ## License
 
