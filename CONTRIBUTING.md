@@ -4,7 +4,7 @@ Thanks for helping more small teams find their open doors.
 
 ## What helps most
 
-- **A new platform reference.** GCP, Azure, Render, Fly, MongoDB Atlas, PlanetScale, Clerk, Auth0, Appwrite, PocketBase… Add a file under `skills/is-my-startup-secure/references/platforms/` and link it from `SKILL.md`. Follow the shape of the existing files: read-only commands or queries, what counts as a lead, and how to rate what you find.
+- **A new platform reference.** Azure, Render, Fly, MongoDB Atlas, PlanetScale, Clerk, Auth0, Appwrite, PocketBase… Add a file under `skills/is-my-startup-secure/references/platforms/` and link it from `SKILL.md`. Follow the shape of the existing files: read-only commands or queries, what counts as a lead, and how to rate what you find.
 - **A sharper check** in an existing reference, especially one that reduces false positives ("this looks open but isn't, because…").
 - **A calibration example** for `references/examples.md`, from a real review you did, rewritten so no client, company or resource can be identified.
 

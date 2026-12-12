@@ -56,7 +56,7 @@ Get a professional penetration test before you handle payments or health data at
 1. **A developer** who can read code and approve each step.
 2. **An AI coding tool** that can follow a `SKILL.md` (see [Install](#install)).
 3. **Every repo checked out**: website, app, backend, functions, infrastructure.
-4. **Read-only cloud access**: a profile that can read functions, routes, bucket rules and roles, but not secret values.
+4. **Read-only cloud access**: a profile that can read functions, routes, bucket rules and roles, but not secret values (examples for [AWS](skills/is-my-startup-secure/assets/aws-read-only-policy.json) and [Google Cloud](skills/is-my-startup-secure/references/platforms/gcp.md#access)).
 5. **Read-only database access**: enough to read tables, row-level security, grants and functions.
 
 ## Install
@@ -120,11 +120,12 @@ Fixing is a separate step, done only when you ask, and one caller at a time: pro
 |---|---|
 | Code and git history | server keys in code or bundles, secrets in history, routes that trust the client |
 | AWS | Lambda function URLs, API Gateway, S3, IAM roles, Cognito, security groups |
+| Google Cloud | Cloud Run, Cloud Functions, API Gateway, Cloud Storage, IAM and service-account keys, Cloud SQL, firewall rules |
 | Supabase / Postgres | row-level security, grants, policies, views, `security definer` functions, storage, edge functions |
 | Firebase | Firestore, Realtime Database and Storage rules, Cloud Functions, auth |
 | Web and serverless | Next.js, Vercel, Netlify, Cloudflare, webhooks, CORS, paid endpoints |
 
-Missing your stack (GCP, Azure, Render, MongoDB…)? [Contributions welcome](CONTRIBUTING.md).
+Missing your stack (Azure, Render, Fly, MongoDB…)? [Contributions welcome](CONTRIBUTING.md).
 
 ## License
 

@@ -23,7 +23,7 @@ Confirm these with the user, briefly, and stop to ask for anything missing:
 
 - **Who is running this.** A developer who can approve each step. If the user is not technical, say they need a developer and stop.
 - **Every repo**, checked out locally: website, app, backend, functions, infrastructure. A repo that is not checked out still goes on the inventory as "not opened".
-- **Read-only cloud access** for each cloud account and region the product uses. See `assets/aws-read-only-policy.json` for an AWS example. The access must be able to read functions and their URLs, API routes and authorizers, bucket policies and public-access settings, roles, security groups, and secret *names*. It must not need secret values.
+- **Read-only cloud access** for each cloud account and region the product uses. See `assets/aws-read-only-policy.json` for an AWS example; for Google Cloud, Security Reviewer plus Viewer (details in `references/platforms/gcp.md`). The access must be able to read functions and their URLs, API routes and authorizers, bucket policies and public-access settings, roles, security groups, and secret *names*. It must not need secret values.
 - **Database access** that can read schemas, row-level security policies, grants and function bodies. For Supabase or Postgres, a read-only connection or an MCP server in read-only mode.
 - **What counts as confidential here.** Start from the default data classes in `references/rating.md` and ask the user to add anything specific to their product (health records, payment details, children's data, source code, contracts).
 
@@ -32,6 +32,7 @@ Confirm these with the user, briefly, and stop to ask for anything missing:
 1. **Inventory.** Follow `references/inventory.md`. List every system: repos, databases, cloud accounts and regions, file stores, outside hosts the app calls. Then scan the code you opened for more of the same (another repo, database id, region, bucket name) and add those systems. Say which items you could not open.
 2. **Read each door.** Walk the inventory. For each platform the project uses, load its reference and follow it:
    - AWS: `references/platforms/aws.md`
+   - Google Cloud (Cloud Run, Cloud Functions, Cloud Storage, Cloud SQL): `references/platforms/gcp.md`
    - Supabase or plain Postgres: `references/platforms/supabase.md`
    - Firebase: `references/platforms/firebase.md`
    - Vercel, Netlify, Cloudflare, Next.js, webhooks and front-end bundles: `references/platforms/web-and-serverless.md`
