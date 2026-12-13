@@ -1,6 +1,6 @@
 # Discover the stack and the access you need
 
-This step comes after the coverage map in `coverage.md` is confirmed. Read every repo on that map, not just the one you were opened in.
+This runs together with `coverage.md`: sections 1 and 2 here are part of finding what you can before asking anything, and section 4 goes into the same single message as the coverage map, so the user answers once.
 
 The user may not know what a security review needs, and should not have to. Your job: work out the stack, find out what you can already read, and ask once, clearly, for the rest.
 
@@ -48,19 +48,18 @@ For each platform in the stack, compare what you need (`universal.md` lists the 
 
 ## 4. Ask once, with exact steps
 
-Send one message that a developer can act on without security knowledge:
+This is Part C of the single message in `coverage.md`. Don't repeat the stack back at length; the coverage map already shows it. Write it so a developer can act on it without security knowledge:
 
-1. **What you found** — the stack in one short list.
-2. **What you can already read** — so they don't redo it.
-3. **What you need, and the exact steps to grant it, read-only** — for their platform:
+1. **What you can already read** — one line, so they don't redo it.
+2. **What you need, and the exact steps to grant it, read-only** — for their platform:
    - AWS: an IAM user or role with `assets/aws-read-only-policy.json`, as a named CLI profile.
    - Google Cloud: a principal with **Security Reviewer** and **Viewer** on each project (`gcloud projects add-iam-policy-binding <project> --member=<who> --role=roles/iam.securityReviewer`, and the same with `roles/viewer`).
    - Azure: **Reader** plus **Security Reader** on each subscription (`az role assignment create --assignee <who> --role Reader --scope /subscriptions/<id>`, and the same with `"Security Reader"`). Do not ask for Storage Blob Data roles: container settings are read through the management plane (see `platforms/azure.md`).
-   - Supabase or Postgres: a read-only database role (see `platforms/databases.md` § Read-only role), or a Supabase MCP server started in read-only mode.
+   - Supabase or Postgres: a read-only database role (see `platforms/databases.md` § Read-only access to ask for), or a Supabase MCP server started in read-only mode.
    - Other databases: the read-only user described for that database in `platforms/databases.md`.
    - Hosts (Vercel, Netlify, Cloudflare): a CLI login with view access to the project.
    - Repos: the clone URLs you need, and where to check them out.
-4. **What you will never need** — secret values, write access, production passwords. Say this plainly; it builds trust.
-5. **What happens if they skip one** — that system goes in the report as "not opened", and you say what that leaves unchecked.
+3. **What you will never need** — secret values, write access, production passwords. Say this plainly; it builds trust.
+4. **What happens if they skip one** — that system goes in the report as "not opened", and you say what that leaves unchecked.
 
 Then wait. Do not start reading doors until the user has answered or said to go ahead with what you have. When read access arrives, list what each cloud account actually runs and compare it with the coverage map: anything deployed that is not on the map goes back to the user before the review starts.

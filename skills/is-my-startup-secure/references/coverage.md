@@ -1,55 +1,66 @@
 # Confirm coverage before reviewing anything
 
-A review is only as good as what it covers. Never assume the folder you were opened in is the whole product. Most startups have more than one repo, at least one thing deployed that nobody remembers, and something built outside code entirely. This step builds a coverage map, checks it against evidence, and gets the user to confirm it. **No door is read until the map is confirmed.**
+A review is only as good as what it covers. Never assume the folder you were opened in is the whole product: most startups have more than one repo, at least one thing deployed that nobody remembers, and something built outside code.
 
-## 1. Ask what the product is made of
+But don't make the user write it all out. **Find everything you can first, then show it and ask only about the gaps.** The user should be able to reply with "yes", a few names, or a number.
 
-Ask the user these in one short message, in plain words. A founder should be able to answer most of them; a developer the rest.
+No door is read until the user has confirmed the map.
 
-1. **Every way customers or staff use the product:** website, web app, mobile apps (iOS, Android), admin or internal dashboard, chat or WhatsApp bots, browser extensions, public API or SDK, partner integrations, landing pages, docs sites.
-2. **Everything that runs without a screen:** backend services, cloud functions, scheduled jobs, queues and workers, webhooks you receive, data pipelines, AI agents.
-3. **Where code lives:** every repo (and which GitHub, GitLab or Bitbucket organisation), plus code that lives only in the cloud console, a notebook, or one developer's laptop.
-4. **Things built without code:** Zapier, Make, n8n, Retool, Bubble, Webflow, Airtable, Google Apps Script, Supabase or Firebase dashboards edited by hand.
-5. **Where it runs and stores data:** every cloud account or project, hosting provider, database, file store, and the regions used.
-6. **Environments:** production, staging, preview, old versions still running, and whether any non-production environment uses production data.
-7. **Old or retired things:** a previous version of the app, a pilot for one client, a hackathon project, a domain you stopped using. Old doors are often the open ones.
-8. **People and vendors:** an agency or freelancer who built part of it and may hold code or access.
+## 1. Find what you can, silently
 
-## 2. Check the answers against evidence
+Before asking anything, gather evidence, read-only. Do not search the whole disk or browse the user's other folders.
 
-Do not rely on the answers alone. Cross-check them, read-only, and add anything you find:
+**From the code in the workspace**
 
-| Evidence | Where to look | What it reveals |
-|---|---|---|
-| Other repos | git submodules, CI workflows that check out or deploy other repos, package names from a private registry, imports of internal packages | Repos not mentioned |
-| Other services | API base URLs, `fetch`/HTTP client targets, env variable **names** like `*_API_URL`, `*_SERVICE_URL`, OpenAPI specs, mobile app config | Backends and outside hosts |
-| Deploy targets | CI deploy steps, IaC, `vercel.json`, `netlify.toml`, `fly.toml`, `app.yaml`, `serverless.yml`, Dockerfiles | Where code runs |
-| Cloud inventory | Once read access exists: the list of functions, services, buckets and databases in each account and region | Deployed things with **no repo** in the workspace |
-| Domains | Domains and subdomains in code, emails, CORS settings, OAuth redirect URLs | Sites and apps not mentioned |
-| Git organisation | `gh repo list <org>` (or the GitLab/Bitbucket equivalent), only if the user agrees | Repos nobody listed |
+| Look at | What it reveals |
+|---|---|
+| Each repo's remote (`git remote -v`), README, package names | The repos you have, and their organisation |
+| git submodules, CI workflows that check out or deploy other repos, imports of private packages | Other repos |
+| API base URLs, HTTP client targets, env variable **names** (`*_API_URL`, `*_SERVICE_URL`), OpenAPI specs, mobile app config | Other services and backends |
+| CI deploy steps, IaC, `vercel.json`, `netlify.toml`, `fly.toml`, `app.yaml`, `serverless.yml`, Dockerfiles | Where each piece runs, and which environments exist |
+| Domains and subdomains in code, CORS settings, OAuth redirect URLs | Sites and apps |
+| Webhook routes, cron and scheduler config, queue consumers | Things that run without a screen |
+| SDKs and config for databases, storage, auth and outside services | Data stores and third parties |
 
-The most important cross-check: **every deployed thing should map to source you can read, and every repo should map to something deployed or retired.** A cloud function, container or bucket with no matching repo is a coverage gap: ask where its code lives. If nobody knows, its deployed code is the source (read it from the cloud read-only, as `code.md` describes) and say so in the report.
+**From logins already on this machine** (see `discover-access.md` § Probe): if a cloud, hosting or database CLI is already signed in, list what it runs (functions, services, buckets, databases, projects). Compare it with the code: anything deployed with no matching repo is a gap.
 
-## 3. Show the coverage map and get confirmation
+## 2. Show a pre-filled map and ask short questions
 
-Write the map as a short table and ask the user to confirm it is complete, or to add what is missing:
+Send **one** message. Lead with what you found, so the user only confirms and fills holes.
 
-| Part of the product | Code | Runs on | Data | Status |
-|---|---|---|---|---|
-| Customer web app | `acme-web` (checked out) | Vercel | Supabase `acme-prod` | ready |
-| Mobile app | `acme-mobile` | App stores | same | **repo not checked out** |
-| Admin dashboard | ? | ? | ? | **unknown: ask** |
-| Invoice function | none found | AWS Lambda `ap-south-1` | S3 `acme-invoices` | **deployed, no repo** |
+**Part A: the map you built.** One row per part of the product, with your best guess filled in and anything unsure marked with "?":
 
-Each row ends in one of: **ready** (code and access in hand), **missing** (named, but code or access not available yet), **out of scope** (the user decided to skip it, with their reason), or **unknown** (still needs an answer).
+| # | Part of the product | Code | Runs on | Data | Status |
+|---|---|---|---|---|---|
+| 1 | Customer web app | `acme-web` ✓ | Vercel | Supabase `acme-prod` | ready |
+| 2 | Backend API | `acme-api` ✓ | AWS Lambda `ap-south-1` | same | ready |
+| 3 | Mobile app | not here (the API has `/mobile/*` routes) | App stores | same | **need repo** |
+| 4 | `invoice-pdf` function | no repo found | AWS Lambda | S3 `acme-invoices` | **where is its code?** |
+
+**Part B: questions, only about what you could not settle.** Number them, make each answerable in a word or a name, and offer a default:
+
+1. Specific gaps you found: "Row 3: is there a mobile app repo? If yes, its name or link."
+2. Specific uncertainties: "Row 4: I found this function deployed but no code for it. Do you know where its code is? (If not, I'll read the deployed copy.)"
+3. **One** catch-all for things code rarely shows, as a checklist the user ticks or ignores:
+
+   > Anything else that's part of the product? Reply with names, or "no":
+   > admin or internal dashboard · bots (WhatsApp, Slack, Telegram) · no-code tools (Zapier, Make, n8n, Retool, Bubble, Airtable) · another cloud account or project · staging or old versions still running · something an agency or freelancer built
+
+Keep the whole message short enough to answer on a phone. Do not ask about anything you already found.
+
+**Part C: access**, if you already know what's missing (`discover-access.md` § Ask). Put it in the same message so the user answers once.
+
+## 3. Update the map
+
+Fold the answers in. Each row ends in one of: **ready** (code and access in hand), **missing** (known, but code or access not available), **out of scope** (the user chose to skip it, with their reason), or **unknown**.
+
+If new read access reveals more deployed things later (a cloud listing shows functions nobody mentioned), add them and check with the user in one line before going on.
 
 ## 4. The gate
 
-Move on to the review only when:
+Start the review only when:
 
 - every row is **ready** or **out of scope**, and
-- the user has said, in their own words, that the list is complete ("yes, that's everything").
+- the user has confirmed the map is complete ("yes, that's everything" or equivalent).
 
-If the user wants to go ahead with some rows still **missing** or **unknown**, that is their call. Say plainly what will not be covered and what kind of door it could hide, then record those rows under "What this run did not open" in the report. Never let a partial review read as a complete one: the report's summary must say how much of the product was covered.
-
-Do not search the whole disk, browse the user's other folders, or clone repos without a yes. Ask.
+If the user wants to go ahead with rows still **missing** or **unknown**, that's their call. Say in one line what will not be covered, record those rows under "What this run did not open", and make the report's summary say how much of the product was covered. A partial review must never read as a complete one.

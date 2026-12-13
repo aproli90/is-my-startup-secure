@@ -90,7 +90,7 @@ Open your AI coding tool in your main repo and say:
 
 > Run the is-my-startup-secure check on this project.
 
-It starts by mapping everything your product is made of (apps, admin tools, bots, backends, jobs, no-code tools, old versions) and asks you to confirm nothing is missing. Then it lists the access it needs, asks for anything missing, reads every door, and saves a new report to `security-reports/`. If your repo is public, keep that folder out of git until the doors are closed: the report is a map of what's open.
+It first finds what it can on its own (your repos, where they deploy, any cloud logins already on the machine) and shows you a pre-filled map of your product. You just confirm it, answer a few short questions about the gaps, and grant any read-only access it still needs. Then it reads every door and saves a new report to `security-reports/`. If your repo is public, keep that folder out of git until the doors are closed: the report is a map of what's open.
 
 ## How a check runs
 
