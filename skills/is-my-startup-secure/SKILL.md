@@ -17,28 +17,38 @@ This is a structured first check, not a penetration test. Say so in the report.
 
 1. **Read only.** Do not try passwords, send attack traffic to a live site, rotate or delete a key, or change code, a migration, a grant, a policy, a bucket, a function or a setting. Closing a door is a separate task, done only when the user asks, with `references/closing-doors.md`.
 2. **No secret values.** Do not open a gitignored env file (`.env`, `.env.local` and the like). Say it exists and that it is gitignored. Do not run a command that prints secret values. Never put a secret value, token, webhook URL or proxy URL in the report. File names and key names are fine.
-3. **You work out the access; the developer grants it.** Do not expect the user to know what a security review needs. Discover the stack, test what you can already read, and ask for exactly what is missing, with copy-paste steps. Never search the whole disk, and do not clone anything unless the user says yes.
+3. **Confirm coverage before reviewing, and work out the access yourself.** Never assume the workspace holds the whole product: build a coverage map and get the user to confirm it before reading any door. Do not expect the user to know what a security review needs. Discover the stack, test what you can already read, and ask for exactly what is missing, with copy-paste steps. Never search the whole disk, and do not clone anything unless the user says yes.
 4. **A lead is not a finding.** A public URL, an open-looking setting or an advisor warning is a lead. Rate it only after reading the handler, policy, grant or function body behind it. If you could not read it, list the door as **not rated**. The top of a file is not enough when the check sits further down.
 5. **Judge fresh.** Each run writes a new report and never overwrites one. Do not open an older report, a fix list or an earlier conversation to decide what is wrong, what is safe, or which ID to reuse.
 
 ## How a check runs
 
-### 1. Discover the stack and the access you need
+### 1. Confirm coverage (a gate: nothing is reviewed before this is done)
+
+Follow `references/coverage.md`. Never assume the folder you were opened in is the whole product.
+
+- Ask what the product is made of: every app, bot, admin tool, backend, job, webhook, no-code tool, environment and old version, and where each one's code lives.
+- Check the answers against evidence in the code and, once you can read it, the cloud: a deployed function or bucket with no matching repo is a gap to ask about.
+- Show the user a coverage map (part of the product → code → where it runs → data → status) and get them to confirm, in their own words, that it is complete.
+
+Only then move on. If the user chooses to go ahead with gaps, record them and say in the report how much of the product was covered.
+
+### 2. Discover the stack and the access you need
 
 Follow `references/discover-access.md`. In short:
 
-- Read the repos you were opened in: package files, infrastructure templates, CI config, framework config and SDK imports tell you which clouds, databases, file stores, auth providers and outside services the product uses.
+- Read every repo on the coverage map: package files, infrastructure templates, CI config, framework config and SDK imports tell you which clouds, databases, file stores, auth providers and outside services the product uses.
 - Probe, read-only, what this machine can already reach: which cloud CLIs and database tools are installed and signed in, which MCP servers are connected, and whether each login can read what the review needs.
-- Ask the user, in one message, for everything missing: other repos, other cloud accounts, read-only access you could not get. Give the exact steps to create each read-only login for their platform. Tell them what you will **not** need (secret values, write access).
+- Ask the user, in one message, for everything missing: repos to check out, cloud accounts, read-only access you could not get. Give the exact steps to create each read-only login for their platform. Tell them what you will **not** need (secret values, write access).
 - Ask which data is confidential for this product (start from the defaults in `references/rating.md`).
 
-Wait for answers before going on. Whatever stays missing goes in the report as "not opened".
+Wait for answers before going on. If the cloud listing turns up something not on the coverage map, add it and confirm with the user. Whatever stays missing goes in the report as "not opened".
 
-### 2. Inventory
+### 3. Inventory
 
 Follow `references/inventory.md`. Record every system, the commit of each repo, each cloud account and region, the login actually used, and each database opened.
 
-### 3. Read each door
+### 4. Read each door
 
 Walk the inventory with the door-by-door method in `references/universal.md`. For each kind of door it lists, find that door on this product's platforms and read what is behind it.
 
@@ -55,11 +65,11 @@ Where a guide exists, load it for exact commands:
 
 For a platform with no guide, use `references/universal.md` § "A platform with no guide": find that platform's read-only commands for the same questions, run only commands that list or describe, and say in the report which checks you derived.
 
-### 4. Record and rate
+### 5. Record and rate
 
 For every door, write down: what a stranger must already have, what they receive, what they can change, whether the call spends the company's money, and which product caller uses that door (which screen, job or service). Find the caller before you write any fix. Rate with `references/rating.md`. Severity follows impact, not how hard the door is to open.
 
-### 5. Write the report
+### 6. Write the report
 
 Use `references/report-format.md` exactly. Save it as a new file, for example `security-reports/security-report-YYYY-MM-DD.md` in the main repo, without overwriting an older one. The report is a map of open doors: if the repo is public, or shared beyond the team, tell the user to keep it out of git (add `security-reports/` to `.gitignore`) until the doors are closed.
 
@@ -67,6 +77,7 @@ Use `references/examples.md` to calibrate what a real finding and a real fix loo
 
 ## What to say at the end
 
+- How much of the product was covered, from the confirmed coverage map, and what was left out.
 - The number of doors read, how many were not rated and why, and the count per severity.
 - The single most important fix, in one sentence a founder understands.
 - Which access was missing, and what checking it would add.

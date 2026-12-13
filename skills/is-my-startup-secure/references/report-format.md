@@ -10,11 +10,12 @@ Write the report in the same shape every run, so two reports can be compared sid
 ## Sections, in order
 
 1. **Title and scope** — `# Security review — <product> — <date>`, then one line: "A read-only review. Not a penetration test."
-2. **Summary for the founder** — three to six plain sentences: how many doors were read, counts per severity, the one thing to fix first, and what was not checked.
-3. **What this run read** — a table of repos with commit hashes, cloud accounts with regions and the profile used, databases opened and how.
-4. **Vulnerability register** — the legends and table below.
-5. **One section per finding** — in the same order as the table.
-6. **What this run did not open** — every inventory item not opened, every door listed but not rated, and why. Dependency alerts are in scope only for repos you opened; say so.
+2. **Summary for the founder** — three to six plain sentences: how much of the product was covered, how many doors were read, counts per severity, the one thing to fix first, and what was not checked.
+3. **Coverage map** — the confirmed map from `coverage.md`, with each row's final status (reviewed, missing, out of scope).
+4. **What this run read** — a table of repos with commit hashes, cloud accounts with regions and the profile used, databases opened and how.
+5. **Vulnerability register** — the legends and table below.
+6. **One section per finding** — in the same order as the table.
+7. **What this run did not open** — every inventory item not opened, every door listed but not rated, and why. Dependency alerts are in scope only for repos you opened; say so.
 
 ## Legends, above the table, in this order
 

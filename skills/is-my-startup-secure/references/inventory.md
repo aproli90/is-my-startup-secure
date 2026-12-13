@@ -16,7 +16,9 @@ The inventory is the list of every system the product uses. A door you never lis
 
 ## How to fill it
 
-1. Ask the user for the list. Founders often know the systems by product name ("the admin panel", "the support bot"); ask which repo and which cloud each one lives in.
+Start from the coverage map confirmed in `coverage.md`; the inventory adds the detail for each row.
+
+1. Ask the user for anything the coverage map left vague. Founders often know the systems by product name ("the admin panel", "the support bot"); ask which repo and which cloud each one lives in.
 2. Open what you were given. Then look in the code you opened for more of the same: another repo name in a package file or CI config, another database id or project ref, another region in a template or SDK call, a bucket name, an outside host. Add each system you find. Add the system only; do not go and open it without asking.
 3. A repo that is not checked out on this machine, or a repo with no local env file, still belongs on the list.
 4. If a name is missing or ambiguous, ask. Do not search the whole disk and do not clone unless the user says yes.

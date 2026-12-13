@@ -1,5 +1,7 @@
 # Discover the stack and the access you need
 
+This step comes after the coverage map in `coverage.md` is confirmed. Read every repo on that map, not just the one you were opened in.
+
 The user may not know what a security review needs, and should not have to. Your job: work out the stack, find out what you can already read, and ask once, clearly, for the rest.
 
 ## 1. Read the stack from the code
@@ -61,4 +63,4 @@ Send one message that a developer can act on without security knowledge:
 4. **What you will never need** — secret values, write access, production passwords. Say this plainly; it builds trust.
 5. **What happens if they skip one** — that system goes in the report as "not opened", and you say what that leaves unchecked.
 
-Then wait. Do not start reading doors until the user has answered or said to go ahead with what you have.
+Then wait. Do not start reading doors until the user has answered or said to go ahead with what you have. When read access arrives, list what each cloud account actually runs and compare it with the coverage map: anything deployed that is not on the map goes back to the user before the review starts.

@@ -20,3 +20,13 @@ Do this for every repo you opened.
 ## Dependencies
 
 - Dependency alerts (npm audit, GitHub Dependabot, pip-audit) are in scope only for repos you opened. Report what the tool says, the package, and whether the vulnerable code path is used, if you can tell. Do not rate a dependency alert Critical on its own score; rate it by what a stranger gets in this product.
+
+## Deployed code with no repo
+
+When the coverage map shows something deployed with no source you can read, the deployed copy is the source. Read it read-only and say in the report that you did:
+
+- AWS Lambda: `aws lambda get-function --function-name <fn> --query Code.Location` gives a short-lived download link for the package. The response also holds configuration; record environment variable names only.
+- Google Cloud Functions: `gcloud functions describe <fn> --region <r>` shows where the source is stored; Cloud Run services are container images, so read the image's Dockerfile or source repo if it exists.
+- Azure Functions and others: use the platform's read-only "download app content" or deployment-source view, or ask the user to export it.
+
+Do not deploy, redeploy or edit anything to get at the code.
