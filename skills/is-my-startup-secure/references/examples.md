@@ -82,8 +82,8 @@ They are **not** the scope of the review. Coverage comes from the confirmed map 
 ## MongoDB Atlas: a database open to the internet
 
 - **Lead:** `atlas accessLists list` shows `0.0.0.0/0`.
-- **Read:** the cluster accepts connections from anywhere, and the app's database user has a short shared password that also appears in an old CI log.
-- **Rating:** needs 🟢 the password, but it is in the CI log the attacker can read if the repo or logs are public: rate by the weakest path. Here the repo is private, so the door is 🟢 → **Low**, with a note that it becomes **Critical** the day that log leaks.
+- **Read:** the cluster accepts connections from anywhere, but every database user has a long generated password kept only in the host's secret store.
+- **Rating:** needs 🟢 a password they don't have → **Low**, with a note to restrict the network so one leaked password isn't enough. If the password were in a public repo, a client bundle or a readable CI log, the door would be 🔴 and the rating **Critical**.
 - **Same pattern:** RDS, Cloud SQL or Azure SQL with a world-open firewall rule; Redis or Elasticsearch on a public IP.
 
 ## Cross-cloud: a caller that cannot sign requests
