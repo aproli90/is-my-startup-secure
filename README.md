@@ -114,7 +114,15 @@ See a full example: [examples/sample-report.md](examples/sample-report.md) (a ma
 
 ## Fixing what it finds
 
-Fixing is a separate step, done only when you ask, and one caller at a time: prove the screen or job still works with the new check, then close the old door. The rules are in [closing-doors.md](skills/is-my-startup-secure/references/closing-doors.md).
+Fixing is a separate step, done only when you ask, one door at a time, and built around not breaking anything:
+
+1. **Find every caller** of the door: in the code, in a week or a month of logs, and by asking about old app versions, partners, no-code tools and rare jobs.
+2. **Plan first:** a success test for each caller, a failure test for strangers, and a rollback that takes minutes.
+3. **Move each caller** to the new check, one at a time, testing as you go.
+4. **Warn, then block:** log calls that skip the check for a full cycle, then block once only strangers are left.
+5. **Watch** errors, jobs and the support inbox, and record the before-and-after results.
+
+The full method is in [closing-doors.md](skills/is-my-startup-secure/references/closing-doors.md).
 
 ## Works on any stack
 

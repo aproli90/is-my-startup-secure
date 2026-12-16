@@ -74,5 +74,5 @@ Use `references/examples.md` to calibrate what a real finding and a real fix loo
 - The number of doors read, how many were not rated and why, and the count per severity.
 - The single most important fix, in one sentence a founder understands.
 - Which access was missing, and what checking it would add.
-- That closing doors is a separate step, done one caller at a time, and only if they ask.
+- That closing doors is a separate step, done only if they ask, with `references/closing-doors.md`: find every caller, plan tests and a rollback, move callers one at a time, warn before blocking, then watch.
 - That this is not a penetration test, and when a professional test is worth paying for (before handling payments or health data at scale, before an enterprise security review, after a real incident).

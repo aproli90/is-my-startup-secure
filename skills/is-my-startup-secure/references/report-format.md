@@ -31,7 +31,7 @@ Columns, in this order: **ID, Description, Location, Category, What an attacker 
 - **Description** — a short plain description of the hole.
 - **Location** — repo plus file, function name, route, or bucket name. Do not merge it into the impact sentence.
 - **What an attacker needs** and **Impact** — always the original hole. After a fix, update only Effort to fix and Status.
-- **Effort to fix** — name the product caller found in this run and say that caller must keep working. Do not tell the reader to lock every public URL, or to make a bucket private, until the screens that use it are named.
+- **Effort to fix** — name every product caller found in this run (screens, bots, jobs, partners, old app versions) and say each must keep working. If the caller list may be incomplete (no logs, rare jobs), say so. Do not tell the reader to lock every public URL, or to make a bucket private, until the screens that use it are named.
 - Each mark appears with its words, never colour alone.
 
 Use this HTML table, not a Markdown table, so long columns can wrap. Do not set `table-layout`, `width:100%`, or a percentage `<colgroup>`; those squeeze the long columns.
