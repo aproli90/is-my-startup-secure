@@ -58,7 +58,7 @@ Where warn mode isn't possible (a bucket made private, a grant revoked, a platfo
 - **Right after blocking:** run every success test and the failure test, and check error rates (4xx and 5xx), failed jobs and the support inbox for the next few hours.
 - **At the next run of each rare job** (weekly, monthly), check it succeeded. Put a reminder in the finding with the date.
 - **If anything breaks:** roll back first, then investigate. A reopened door for an hour is better than a broken product for a day.
-- **Record it** in the report row: update only **Effort to fix** and **Status**. In the finding's section, list each caller with its before and after test result, the failure test result, and the date warn mode started and blocking began. What an attacker needs and the impact stay as the original hole, so the history stays honest. Mark it 🟢 Fixed only after you have read the closed door yourself and every caller's test has passed.
+- **Record it** in the report the finding came from: update only **Effort to fix** and **Status** in its row. In the finding's section, list each caller with its before and after test result, the failure test result, and the date warn mode started and blocking began. What an attacker needs and the impact stay as the original hole, so the history stays honest. Mark it 🟢 Fixed only after you have read the closed door yourself and every caller's test has passed.
 
 ## Picking the check each caller can send
 

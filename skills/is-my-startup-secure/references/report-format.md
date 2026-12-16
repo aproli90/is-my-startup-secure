@@ -2,6 +2,8 @@
 
 Write the report in the same shape every run, so two reports can be compared side by side. A filled example is in `examples/sample-report.md` in the is-my-startup-secure repo (it is not copied with the skill).
 
+Each review run writes a new file. The only later edit to a report is a fix: update that finding's **Effort to fix** and **Status** (and its section) in the report it came from.
+
 ## File
 
 - A new Markdown file each run, for example `security-reports/security-report-YYYY-MM-DD.md`. If that name exists, add `-2`, `-3`. Never overwrite.
@@ -11,7 +13,7 @@ Write the report in the same shape every run, so two reports can be compared sid
 
 1. **Title and scope** — `# Security review — <product> — <date>`, then one line: "A read-only review. Not a penetration test."
 2. **Summary for the founder** — three to six plain sentences: how much of the product was covered, how many doors were read, counts per severity, the one thing to fix first, and what was not checked.
-3. **Coverage map** — the confirmed map from `coverage.md`, with each row's final status (reviewed, missing, out of scope).
+3. **Coverage map** — the confirmed map from `coverage.md`; each row ends as reviewed, missing or out of scope.
 4. **What this run read** — a table of repos with commit hashes, cloud accounts with regions and the profile used, databases opened and how.
 5. **Vulnerability register** — the legends and table below.
 6. **One section per finding** — in the same order as the table.
@@ -19,8 +21,8 @@ Write the report in the same shape every run, so two reports can be compared sid
 
 ## Legends, above the table, in this order
 
-1. Door legend: "What an attacker needs: 🔴 the public website key, already in the site, or nothing. 🟠 a known project address, no password. 🟡 a long random link, or the exact link of one file. 🟢 a secret, an expired token, or a second break they do not have."
-2. Impact legend: "Impact: 🔴 confidential data, such as a phone, an email, what a client paid, or a private file. 🟠 the call spends our money. 🟡 a read of data that is not confidential. 🟢 nothing useful, or the file is already public."
+1. Door legend: "What an attacker needs: 🔴 nothing, or the public website key already in the site. 🟠 a known project address, no password. 🟡 a long random link, or the exact link of one file. 🟢 a secret, a valid token, or a second break they do not have."
+2. Impact legend: "Impact: 🔴 confidential data read or changed, such as a phone number, an email, what a client paid, a private file, or someone's account. 🟠 the call spends our money. 🟡 a read of data that is not confidential. 🟢 nothing useful, or the data is already public."
 3. Sort sentence: "Sorted by severity. Inside Medium, the rows that spend paid API calls come first, including those that also return data. The sections below follow this same order."
 4. Status legend: "Status: 🟢 Fixed. 🟡 In progress. 🔴 Open."
 
@@ -30,7 +32,7 @@ Columns, in this order: **ID, Description, Location, Category, What an attacker 
 
 - **Description** — a short plain description of the hole.
 - **Location** — repo plus file, function name, route, or bucket name. Do not merge it into the impact sentence.
-- **What an attacker needs** and **Impact** — always the original hole. After a fix, update only Effort to fix and Status.
+- **What an attacker needs** and **Impact** — always the original hole, even after a fix.
 - **Effort to fix** — name every product caller found in this run (screens, bots, jobs, partners, old app versions) and say each must keep working. If the caller list may be incomplete (no logs, rare jobs), say so. Do not tell the reader to lock every public URL, or to make a bucket private, until the screens that use it are named.
 - Each mark appears with its words, never colour alone.
 
@@ -65,17 +67,17 @@ Colour is a cell background only, and only on the door and impact cells: `#f8d0d
 | Impact | What a stranger gets or can change, in plain words |
 | Ease | What a stranger needs |
 | Severity | 🔴 Critical |
-| Effort to fix | The caller that uses this door, and the check it can already send |
+| Effort to fix | Every caller that uses this door, and the check each can already send |
 | Status | 🔴 Open |
 
 **Read in this run**
 - [x] the handler, policy or grant behind the door
-- [x] which product caller uses it
+- [x] which product callers use it
 
-**Must still work before a fix**
-- [ ] the screen, job or service named above
+**Must still work after a fix**
+- [ ] each screen, job, bot or partner named above
 ```
 
 ## What stays out of the report
 
-Secret values, tokens, passwords, webhook URLs, signed links and proxy URLs. Personal data seen while reading (do not paste a real phone number to prove a point; say "returns the phone number field").
+Secret values, tokens, passwords, webhook URLs, signed links, proxy URLs, and personal data seen while reading (say "returns the phone number field", never a real number).

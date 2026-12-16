@@ -1,6 +1,6 @@
 # The universal method: every door, on any stack
 
-Every product, whatever it runs on, has the same kinds of doors. Clouds and databases only change the commands you use to see them. Walk this list for every system in the inventory. Platform guides give exact commands; this file says what you are looking for.
+Every product, whatever it runs on, has the same nine kinds of doors. Clouds and databases only change the commands you use to see them. Walk this list for every system in the inventory; platform guides give exact commands.
 
 For each door, answer the same five questions:
 
@@ -8,7 +8,9 @@ For each door, answer the same five questions:
 2. **What do they get?** (rows, files, a page, nothing)
 3. **What can they change?**
 4. **Does each call spend money?**
-5. **Which product caller uses it?** (the screen, bot, job or service that must keep working)
+5. **Which product callers use it?** (the screens, bots, jobs, services or partners that must keep working; needed before any fix is suggested)
+
+Then rate it with `rating.md`.
 
 ## 1. Public compute: functions, containers, API routes
 
