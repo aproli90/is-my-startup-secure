@@ -47,7 +47,7 @@ For a platform with no guide, follow `universal.md` § "A platform with no guide
 
 ### 4. Rate
 
-Rate each door with `references/rating.md`. `references/examples.md` shows what real findings look like on different stacks.
+Rate each door with `references/rating.md`. `references/examples.md` shows worked findings on popular platforms (AWS, Supabase, Firebase, Stripe, MongoDB and others) for calibration; they are not the scope of the review.
 
 ### 5. Write the report
 

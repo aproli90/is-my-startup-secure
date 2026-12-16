@@ -1,61 +1,100 @@
 # Calibration examples
 
-Made-up cases in the shape of real ones, across different stacks. Use them to see what "a lead", "a finding" and "a rating" look like. Copy the reasoning, not the names. They are not a list of things to scan for, and your product may have none of them.
+Made-up cases in the shape of real ones, on popular platforms, with the exact signal that starts each one. Use them to see what "a lead", "a finding" and "a rating" look like, and to recognise the common paths quickly.
 
-## A function anyone can call that returns personal data
+They are **not** the scope of the review. Coverage comes from the confirmed map (`coverage.md`) and the nine door types (`universal.md`). Each example ends with where the same pattern shows up on other stacks; your product may have none of these and something else entirely.
 
-- **Lead:** a serverless function with a public URL and no platform login (AWS `AuthType: NONE`, Cloud Run `allUsers`, Azure `authLevel: anonymous`).
-- **Read:** the handler takes a customer id from the query string and returns the record, including the phone number. No token, signature or session check anywhere in it.
+## AWS: a function URL that returns personal data
+
+- **Lead:** `aws lambda list-function-url-configs` shows `AuthType: NONE`.
+- **Read:** the handler takes a customer id from the query string and returns the record, including the phone number. No token, signature or session check anywhere in the file.
 - **Rating:** needs 🟠 the URL; gets 🔴 personal data → **Critical**.
 - **Callers:** a chat bot that already sends a token on every request.
-- **Fix direction:** require that token in the function.
+- **Fix direction:** require that token in the handler.
+- **Same pattern:** Cloud Run or Cloud Functions with `allUsers` as invoker, Azure Functions with `authLevel: anonymous`, a Next.js API route or Netlify function with no session check.
 
-## A second entrance to the same code
+## AWS: the second entrance to the same code
 
-- **Lead:** an API gateway route with no authorizer, in front of the function above.
-- **Read:** the route still invokes the function, so locking the function's own URL would leave this open.
-- **Rating:** same as the function: **Critical**, until both entrances check the caller.
+- **Lead:** `aws apigatewayv2 get-routes` shows `AuthorizationType: NONE` on a route that invokes the function above.
+- **Read:** setting the function URL to require AWS IAM would not close this route; the gateway still calls the function.
+- **Rating:** same as the function, **Critical**, until every entrance checks the caller.
+- **Same pattern:** a GCP API Gateway in front of a Cloud Run service that is still public on its own URL; Azure API Management in front of a public Function App; a CDN or proxy in front of an origin that is reachable directly.
 
-## A document that shows what a client paid
+## AWS: a document that shows what a client paid
 
-- **Lead:** a public endpoint that builds a PDF quote from an order number.
-- **Read:** no caller check; order numbers are sequential; the PDF includes the price.
+- **Lead:** another function URL with `AuthType: NONE`.
+- **Read:** it builds a PDF quote from a sequential order number and includes the price.
 - **Rating:** needs 🟠; gets 🔴 confidential business numbers, no personal data → **High**.
-- **Callers:** the web dashboard, from the browser, which already has a signed-in session.
+- **Callers:** the web dashboard, from the browser. A browser cannot sign an AWS request, so the fix uses the session the page already has.
+- **Same pattern:** any invoice, quote or export endpoint keyed by a guessable id (IDOR), on any stack.
 
-## Paid calls anyone can trigger
+## AWS: paid lookups anyone can run
 
-- **Lead:** an edge function with platform auth turned off (`verify_jwt = false`), which is normal when the caller sends a server key.
-- **Read:** the function does not check the caller at all, and each call runs a paid data API.
+- **Lead:** function URLs with `AuthType: NONE` whose code calls a paid data API.
+- **Read:** they return non-confidential data, but every call costs money.
 - **Rating:** needs 🟠; gets 🟠 our money → **Medium**, sorted first inside Medium.
-- **Callers:** one backend job, which already sends the server key.
+- **Callers:** hosted backend jobs using a plain HTTP fetch; they must move to a signed SDK call before the URL can require AWS IAM.
+- **Same pattern:** any public route that calls OpenAI, Anthropic, Twilio, SendGrid, Google Maps or a paid data API without a caller check or rate limit.
 
-## A database function the website key can run
+## AWS: an open bucket
 
-- **Lead:** a server checks a shared secret, then calls a database function.
-- **Read:** the function runs with elevated rights (`security definer`), returns customer rows, and is granted to the public role. The website key can call it directly and skip the server.
+- **Lead:** `get-bucket-policy` grants `s3:GetObject` and `s3:ListBucket` to `"Principal": "*"`.
+- **Read:** object names are signed contracts; the dashboard loads them by direct URL.
+- **Rating:** needs 🔴 nothing; gets 🔴 private files → **Critical**.
+- **Same pattern:** Google Cloud Storage with `allUsers` as viewer, an Azure container with `publicAccess: Container`, a Supabase Storage bucket with `public = true`, Firebase Storage rules `allow read: if true`.
+
+## Supabase: an edge function with platform auth off
+
+- **Lead:** `supabase/config.toml` has `verify_jwt = false` for a function. That is normal when the caller sends a server key instead of a user token.
+- **Read:** the function does not check the caller at all, and each call runs a paid API.
+- **Rating:** needs 🟠 the project URL; gets 🟠 our money → **Medium**.
+- **Callers:** one backend job that already sends the service key; require it.
+- **Same pattern:** any function where the platform's own login check is turned off for a webhook or server-to-server call, but nothing replaces it.
+
+## Supabase / Postgres: a function the website key can run
+
+- **Lead:** the Security Advisor flags a `security definer` function; `information_schema.routine_privileges` shows it granted to `anon`.
+- **Read:** an edge function in front checks a shared secret, but the database function itself returns customer rows to anyone who calls it through the REST API with the public anon key.
 - **Rating:** needs 🔴 the website key; gets 🔴 personal data → **Critical**.
+- **Same pattern:** Postgres functions or views exposed through PostgREST, Hasura or the Neon Data API; any "the check is in the server in front" design where the data layer is also reachable directly.
 
-## Rules that mean "anyone"
+## Supabase: a policy that trusts what the user can edit
+
+- **Lead:** a row-level security policy uses `auth.jwt() -> 'user_metadata' ->> 'role' = 'admin'`.
+- **Read:** users can update their own `user_metadata`, so anyone can make themselves admin.
+- **Rating:** needs 🔴 a free account; gets 🔴 account control → **Critical**.
+- **Same pattern:** Firestore rules checking a `role` field in a document the user can write; an API route that saves every field from the request body, including `role`; Cognito custom attributes the user can change.
+
+## Firebase: rules that mean "anyone"
 
 - **Lead:** Firestore rules `allow read: if request.auth != null` on `users`.
 - **Read:** email signup is open and anonymous sign-in is on, so "signed in" means anyone.
 - **Rating:** needs 🔴 nothing; gets 🔴 personal data → **Critical**.
+- **Same pattern:** Supabase policies `using (auth.role() = 'authenticated')` with open signup; any "logged-in users can read everything" rule.
 
-## A user who can make themselves admin
+## Stripe (or any provider): a webhook that believes anyone
 
-- **Lead:** an API route that updates the user's profile.
-- **Read:** it saves every field in the request body, including `role`, and admin screens check `role` from that table.
-- **Rating:** needs 🔴 a free account; gets 🔴 account control → **Critical**.
+- **Lead:** a `/webhooks/stripe` route.
+- **Read:** it marks orders paid from the request body and never calls `stripe.webhooks.constructEvent` to verify the signature.
+- **Rating:** needs 🟠 the route; gets 🔴 orders marked paid for free → **Critical**.
+- **Same pattern:** Razorpay, PayPal, Clerk, GitHub, Twilio and form-provider webhooks; any inbound integration that trusts the body.
 
-## A webhook that believes anyone
+## MongoDB Atlas: a database open to the internet
 
-- **Lead:** a payment webhook route.
-- **Read:** it marks orders paid from the request body and never verifies the provider's signature.
-- **Rating:** needs 🟠 the route; gets 🔴 changes to orders (free goods, fake payouts) → **Critical** if it changes money or access, otherwise **High**.
+- **Lead:** `atlas accessLists list` shows `0.0.0.0/0`.
+- **Read:** the cluster accepts connections from anywhere, and the app's database user has a short shared password that also appears in an old CI log.
+- **Rating:** needs 🟢 the password, but it is in the CI log the attacker can read if the repo or logs are public: rate by the weakest path. Here the repo is private, so the door is 🟢 → **Low**, with a note that it becomes **Critical** the day that log leaks.
+- **Same pattern:** RDS, Cloud SQL or Azure SQL with a world-open firewall rule; Redis or Elasticsearch on a public IP.
+
+## Cross-cloud: a caller that cannot sign requests
+
+- **Situation (a fix, not a finding):** a Supabase edge function calls an AWS Lambda that is about to require AWS IAM. The edge function has no AWS role, so it cannot sign the request.
+- **Fix direction:** give it a dedicated IAM user allowed to invoke only that one function, stored as a secret the edge function already reads. Do not add the permission to an existing user's keys that are used for something else.
+- **Same pattern:** any hosted function on one platform calling a protected service on another (Vercel calling GCP, Cloudflare Workers calling Azure).
 
 ## Not a finding
 
-- **A public anon key in the website bundle**, where every table has row-level security limiting rows to their owner: the key is public by design, and the rules hold. Note it, don't file it.
-- **A bucket marked public** that holds only the marketing site's images: 🟢 impact, **Low** at most.
+- **The Supabase anon key or Firebase web config in the website bundle**, where every table's rules limit rows to their owner: public by design, and the rules hold. Note it; don't file it.
+- **A public bucket that holds only the marketing site's images:** 🟢 impact, **Low** at most.
 - **An expired token in git history**, with the expiry read from its payload: **Low**.
+- **A function URL with `AuthType: NONE` that verifies a provider's signature first thing:** the platform check is off, but the handler checks the caller. Not a finding.
